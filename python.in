@@ -1,0 +1,76 @@
+import random
+import time
+
+def rock_paper_scissors():
+    choices = ["rock", "paper", "scissors"]
+    emojis = {"rock": "✊", "paper": "✋", "scissors": "✌️"}
+    
+    print("\n" + "═" * 40)
+    print("     ROCK ✊  PAPER ✋  SCISSORS ✌️")
+    print("═" * 40)
+    print("First to 3 wins! (type 'q' to quit)\n")
+    
+    player_score = 0
+    computer_score = 0
+    
+    while player_score < 3 and computer_score < 3:
+        print(f"Score → You: {player_score}  |  Computer: {computer_score}")
+        
+        player = input("\nYour choice (rock/paper/scissors): ").lower().strip()
+        
+        if player == 'q':
+            print("\nThanks for playing! 👋")
+            return
+        
+        if player not in choices:
+            print("Invalid choice! Please choose rock, paper, or scissors.")
+            continue
+        
+        # Dramatic pause...
+        print("\nRock...")
+        time.sleep(0.6)
+        print("Paper...")
+        time.sleep(0.6)
+        print("Scissors...")
+        time.sleep(0.8)
+        print("SHOOT!\n")
+        
+        computer = random.choice(choices)
+        
+        print(f"You → {emojis[player]} {player.title()}")
+        print(f"PC  → {emojis[computer]} {computer.title()}")
+        print("-" * 30)
+        
+        if player == computer:
+            print("It's a tie!")
+        elif (player == "rock" and computer == "scissors") or \
+             (player == "paper" and computer == "rock") or \
+             (player == "scissors" and computer == "paper"):
+            print("You win this round! 🎉")
+            player_score += 1
+        else:
+            print("Computer wins this round 😭")
+            computer_score += 1
+        
+        time.sleep(1.2)
+        print("\n" + "─" * 40 + "\n")
+    
+    print("\n" + "═" * 40)
+    if player_score == 3:
+        print("  YOU WON THE GAME! 🏆🔥")
+    else:
+        print("  COMPUTER WINS THE GAME! 💻😎")
+    print("═" * 40)
+    print(f"Final score → You: {player_score}  |  Computer: {computer_score}\n")
+
+
+# Start the game
+if __name__ == "__main__":
+    print("Welcome to Rock Paper Scissors!")
+    while True:
+        rock_paper_scissors()
+        again = input("Play again? (y/n): ").lower().strip()
+        if again != 'y':
+            print("See you next time! 👋")
+            break
+        print("\n" * 2 + "New game starting...\n")
